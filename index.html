@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUV2MATCH.COM - Find Your Soulmate!!!</title>
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Comic Neue',cursive;background:#ff69b4;cursor:crosshair}
+.blink{animation:blink 0.4s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+@keyframes shake{0%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}100%{transform:rotate(-2deg)}}
+@keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes grow{from{width:20%}to{width:95%}}
+.blink{animation:blink 0.4s step-end infinite}
+.shake{animation:shake 0.3s infinite}
+.float{animation:float 1.5s ease-in-out infinite}
+.spin{animation:spin 2s linear infinite;display:inline-block}
+marquee.top{background:#ff0000;color:#ffff00;font-size:20px;font-weight:bold;padding:8px;border-bottom:6px dashed #00ff00}
+.header{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect width='20' height='20' fill='%23ff69b4'/%3E%3Crect x='20' y='20' width='20' height='20' fill='%23ff1493'/%3E%3Crect x='20' y='0' width='20' height='20' fill='%23ff0000'/%3E%3Crect x='0' y='20' width='20' height='20' fill='%23ff6600'/%3E%3C/svg%3E");padding:20px;text-align:center;border:8px ridge #ff0000}
+.logo{font-size:52px;font-weight:bold;color:#ff0000;text-shadow:4px 4px 0 #ffff00,-4px -4px 0 #0000ff,0 0 20px #ff00ff;display:inline-block}
+.tagline{background:#ff0000;color:#ffff00;font-size:18px;padding:8px;border:4px dotted #00ff00;display:inline-block;transform:rotate(-2deg);margin-top:8px}
+.nav{background:#8b0000;display:flex;flex-wrap:wrap;gap:0;border:5px solid #ff69b4}
+.nav a{color:#ffff00;padding:10px 8px;font-weight:bold;font-size:12px;border-right:3px solid #ff00ff;cursor:pointer;text-decoration:underline wavy #00ff00}
+.nav a:hover{background:#ff00ff;color:#000;font-size:18px;transform:skewX(-10deg)}
+.hero{background:linear-gradient(45deg,#ff69b4,#ff0000,#ff69b4);padding:20px;text-align:center;border:8px outset #ffff00}
+.hero h2{font-size:36px;color:#ffff00;text-shadow:3px 3px #000;transform:rotate(-1deg)}
+.hero p{color:#00ff00;font-size:16px;font-weight:bold;background:#000080;padding:8px;margin-top:8px;border:3px dashed #ffff00}
+.hearts{font-size:30px;letter-spacing:5px}
+.main{display:grid;grid-template-columns:1fr 2fr 1fr;gap:0;background:#ff00ff}
+.sidebar-l{background:#ffff00;padding:15px;border-right:6px solid #ff0000}
+.sidebar-r{background:#00ffff;padding:15px;border-left:6px solid #ff0000}
+.center{background:#ff69b4;padding:15px}
+.section-h{background:#ff0000;color:#ffff00;font-size:22px;font-weight:bold;text-align:center;padding:8px;border:4px outset #00ff00;transform:rotate(-1deg);margin-bottom:10px}
+.profile-card{background:#fff;border:6px ridge #ff00ff;padding:12px;margin:8px 0;transform:rotate(1deg)}
+.profile-card:nth-child(even){transform:rotate(-1deg);background:#fffacd}
+.avatar{width:70px;height:70px;border-radius:50%;background:repeating-linear-gradient(45deg,#ff69b4,#ff0000 10px,#ffff00 10px,#ff6600 20px);border:4px solid #0000ff;display:flex;align-items:center;justify-content:center;font-size:30px;float:left;margin-right:10px}
+.profile-info{overflow:hidden}
+.profile-name{font-size:18px;font-weight:bold;color:#ff0000}
+.profile-age{font-size:12px;color:#0000ff;font-weight:bold}
+.profile-bio{font-size:10px;color:#008000;font-style:italic;margin-top:4px}
+.match-btn{background:linear-gradient(45deg,#ff0000,#ff00ff);color:#ffff00;border:4px outset #00ff00;padding:6px 10px;font-family:'Comic Neue',cursive;font-weight:bold;font-size:12px;cursor:pointer;transform:rotate(2deg);display:block;width:100%;margin-top:8px}
+.match-btn:hover{transform:rotate(-5deg) scale(1.1);background:linear-gradient(45deg,#00ff00,#0000ff);color:#ff0000}
+.form-section{background:#8b0000;padding:15px;border:6px double #ffff00}
+.form-section label{color:#ffff00;font-size:16px;font-weight:bold;display:block;margin-top:10px}
+.form-section input,.form-section select,.form-section textarea{background:#00ff00;border:4px solid #ff00ff;color:#ff0000;font-size:14px;padding:6px;width:100%;font-family:'Comic Neue',cursive;font-weight:bold;margin-top:4px}
+.form-section textarea{height:60px;resize:none}
+.submit-btn{background:repeating-linear-gradient(45deg,#ff0000,#ff6600 10px,#ffff00 10px,#ff0000 20px);color:#0000ff;border:6px outset #00ff00;padding:15px;font-size:20px;font-weight:bold;cursor:pointer;font-family:'Comic Neue',cursive;width:100%;margin-top:12px;text-shadow:2px 2px #fff}
+.compatibility{background:#000080;color:#00ff00;font-family:monospace;padding:10px;border:4px solid #ff0000;text-align:center;font-size:14px}
+.compat-bar{background:#ff0000;height:20px;border:3px solid #ffff00;position:relative;margin:8px 0}
+.compat-fill{background:repeating-linear-gradient(90deg,#00ff00,#ffff00 10px);height:100%;animation:grow 2s ease-in-out infinite alternate}
+.tip-box{background:#ff6600;border:5px dashed #0000ff;padding:10px;margin:8px 0;transform:rotate(1deg)}
+.tip-box p{color:#ffff00;font-size:12px;font-weight:bold}
+.counter-box{background:#000;color:#ff00ff;font-family:monospace;font-size:24px;padding:8px;border:4px solid #ffff00;text-align:center;margin:8px 0}
+.ad-box{background:repeating-linear-gradient(90deg,#ff0000,#ff6600,#ffff00,#00ff00,#00ffff,#0000ff,#ff00ff,#ff0000);padding:12px;text-align:center;border:6px ridge #000;margin:8px 0}
+.ad-box p{font-size:16px;font-weight:bold;color:#fff;text-shadow:2px 2px #000;background:rgba(0,0,0,0.5);padding:4px}
+.quiz-box{background:#ffff00;border:6px solid #ff00ff;padding:12px;margin:8px 0}
+.quiz-box p{font-size:14px;font-weight:bold;color:#ff0000}
+.quiz-opt{background:#ff69b4;border:3px solid #0000ff;color:#ffff00;padding:6px;margin:4px 0;cursor:pointer;font-family:'Comic Neue',cursive;font-weight:bold;width:100%;text-align:left}
+.quiz-opt:hover{background:#0000ff;color:#ff69b4}
+.footer{background:repeating-linear-gradient(90deg,#ff0000,#ff69b4 20px,#ff0000 40px);padding:15px;text-align:center;border-top:8px ridge #ffff00}
+.online-dot{display:inline-block;width:10px;height:10px;background:#00ff00;border-radius:50%;animation:blink 0.5s infinite}
+.alert-box{background:#ff0000;border:6px solid #ffff00;padding:10px;margin:8px 0;text-align:center;animation:shake 0.4s infinite}
+</style>
+</head>
+<body>
+
+<marquee class="top" scrollamount="10">
+  💘 FIND YOUR SOULMATE TODAY!!! 💘 9,999,999 SINGLE PEOPLE NEAR YOU!!! 💘 FREE PREMIUM MEMBERSHIP (NOT FREE) 💘 YOUR EX IS ON HERE 💘
+</marquee>
+
+<div class="header">
+  <div class="logo shake">💘 LUV2MATCH.COM 💘</div>
+  <br>
+  <div class="tagline blink">"WHERE LOVE GOES TO GET VERY CONFUSED"™</div>
+  <div style="font-size:12px;color:#ffff00;margin-top:6px;background:#000080;padding:4px">
+    <span class="blink">★ WINNER: WORST DATING SITE 2003–2026 ★</span>
+  </div>
+</div>
+
+<div class="nav">
+  <a onclick="alert('You already ARE home. This is your life now.')">HOME</a>
+  <a onclick="alert('Your matches: 0. Our fault: Yes.')">MY MATCHES</a>
+  <a onclick="alert('Your inbox has 847 messages. None of them are real.')">INBOX (847)</a>
+  <a onclick="alert('We lost your photos. Sorry. Also we sold them.')">MY PHOTOS</a>
+  <a onclick="alert('Premium features: Everything. Cost: Your dignity.')">UPGRADE $$$</a>
+  <a onclick="alert('Settings cannot be changed. This is final.')">SETTINGS</a>
+  <a onclick="alert('You cannot log out. You belong to us now. 💘')">LOG OUT</a>
+</div>
+
+<div class="alert-box">
+  <span class="blink" style="color:#ffff00;font-size:20px;font-weight:bold">
+    !!! YOUR SOULMATE IS WAITING!!! UPGRADE NOW TO MEET THEM!!! ONLY $99.99/DAY!!!
+  </span>
+</div>
+
+<div class="hero">
+  <div class="hearts float">💘💗💖💕💞💓💘</div>
+  <h2 class="shake">YOU ARE ALMOST MATCHED!!!</h2>
+  <p class="blink">⚠️ WARNING: 47 PEOPLE VIEWED YOUR PROFILE TODAY. ONLY 0 LIKED IT. UPGRADE TO SEE WHY! ⚠️</p>
+  <div style="background:#ff0000;color:#fff;padding:8px;margin-top:8px;font-size:13px;border:3px dashed #ffff00">
+    Your profile is <strong>2% complete.</strong> Add a photo! Add a bio! Add a personality! (personality costs extra)
+  </div>
+</div>
+
+<marquee direction="right" scrollamount="6" style="background:#000080;color:#ff69b4;font-weight:bold;padding:6px;font-size:16px">
+  💘 JOHN, 47 liked your profile! SANDRA, 23 super-liked you! BOT_4521 wants to chat! YOUR MOM joined LUV2MATCH! 💘
+</marquee>
+
+<div class="main">
+
+  <div class="sidebar-l">
+    <div class="section-h">HOT NEAR YOU!!!</div>
+
+    <div class="profile-card">
+      <div class="avatar">😎</div>
+      <div class="profile-info">
+        <div class="profile-name">Chad, 24</div>
+        <div class="profile-age">📍 47km away (or 3000km, GPS broken)</div>
+        <div class="profile-bio">"I love breathing air and eating food. Looking for someone who also does these things."</div>
+      </div>
+      <button class="match-btn" onclick="alert('MATCH FOUND! Just kidding. Please upgrade to $99/month to see matches.')">💘 MATCH ME!!!</button>
+    </div>
+
+    <div class="profile-card">
+      <div class="avatar">🤩</div>
+      <div class="profile-info">
+        <div class="profile-name">Totally Real Person, 22</div>
+        <div class="profile-age">📍 RIGHT NEXT TO YOU (probably)</div>
+        <div class="profile-bio">"NOT A BOT. I am definitely a real human who enjoys human activities like eating and sleeping and clicking ads."</div>
+      </div>
+      <button class="match-btn" onclick="alert('Hello!! I am real human person!! Please send gift card to continue conversation!!')">💘 SAY HELLO!!!</button>
+    </div>
+
+    <div class="profile-card">
+      <div class="avatar">👸</div>
+      <div class="profile-info">
+        <div class="profile-name">Princess, 19-99</div>
+        <div class="profile-age">📍 Unknown Location</div>
+        <div class="profile-bio">"Age is just a number. So is my credit card number. Anyway swipe right."</div>
+      </div>
+      <button class="match-btn" onclick="alert('This profile has been removed for being too perfect. Please date someone else.')">💘 MATCH!!!</button>
+    </div>
+
+    <div class="profile-card">
+      <div class="avatar">🧔</div>
+      <div class="profile-info">
+        <div class="profile-name">Dave, 35-ish</div>
+        <div class="profile-age">📍 Your neighbourhood (sorry)</div>
+        <div class="profile-bio">"Loves long walks to the fridge. Enjoys breathing. Has all of his teeth (most of them)."</div>
+      </div>
+      <button class="match-btn" onclick="alert('Dave has already matched with 847 people today. You are number 848. Congrats?')">💘 MATCH DAVE!!!</button>
+    </div>
+
+    <div class="ad-box">
+      <p class="blink">HOT SINGLES IN YOUR AREA THAT ARE ACTUALLY JUST YOUR NEIGHBOURS WHO DON'T LIKE YOU</p>
+    </div>
+
+    <div class="counter-box" id="online">
+      <div style="font-size:12px;color:#ffff00">PEOPLE ONLINE NOW:</div>
+      <div id="onlineCount">7</div>
+      <div style="font-size:10px;color:#00ffff">(5 are bots, 1 is your ex, 1 is you)</div>
+    </div>
+  </div>
+
+  <div class="center">
+    <div class="section-h">CREATE YOUR PROFILE!!!</div>
+
+    <div class="form-section">
+      <label>YOUR NAME (will be sold to advertisers):</label>
+      <input type="text" placeholder="First name only (last name costs extra)">
+
+      <label>AGE (be honest... or don't, everyone lies):</label>
+      <input type="number" placeholder="18-118" min="18" max="118">
+
+      <label>GENDER:</label>
+      <select>
+        <option>Select (mandatory but also optional)</option>
+        <option>Yes</option>
+        <option>No</option>
+        <option>Maybe</option>
+        <option>Please don't ask</option>
+        <option>Error 404</option>
+        <option>I am a bot</option>
+        <option>Undefined</option>
+      </select>
+
+      <label>LOOKING FOR:</label>
+      <select>
+        <option>Someone who tolerates me</option>
+        <option>A refund</option>
+        <option>My missing sock</option>
+        <option>Emotional support</option>
+        <option>Someone to share Netflix password</option>
+        <option>A pen pal (this is actually a dating site)</option>
+        <option>My ex (bad idea)</option>
+        <option>World peace</option>
+      </select>
+
+      <label>STAR SIGN (very important, we're serious):</label>
+      <select>
+        <option>Aries (bad match with everyone)</option>
+        <option>Taurus (also bad)</option>
+        <option>Gemini (two personalities, double the issues)</option>
+        <option>Cancer (crying enthusiast)</option>
+        <option>Leo (you already know)</option>
+        <option>Virgo (will correct your grammar)</option>
+        <option>Libra (can't decide anything)</option>
+        <option>Scorpio (unmatched you already)</option>
+        <option>Sagittarius (will ghost you internationally)</option>
+        <option>Capricorn (working right now)</option>
+        <option>Aquarius (too weird even for us)</option>
+        <option>Pisces (cried reading this)</option>
+      </select>
+
+      <label>YOUR BIO (minimum 500 words, maximum 3 words):</label>
+      <textarea placeholder="Tell us about yourself! (We won't read it. Neither will anyone else.)"></textarea>
+
+      <label>UPLOAD PHOTO:</label>
+      <input type="file" accept=".jpg,.png,.gif,.bmp,.tiff,.heic,.raw,.psd,.ai" style="font-size:11px">
+      <div style="font-size:9px;color:#ffff00;background:#000080;padding:4px">
+        *Photo must be: exactly 847x847px, under 2KB, in Comic Sans font, taken on a Tuesday, 
+        approved by our committee of raccoons, submitted in triplicate
+      </div>
+
+      <label>CAPTCHA: Click all traffic lights (there are none):</label>
+      <div style="background:#fff;padding:10px;border:3px solid #ff0000;text-align:center;color:#ff0000;font-weight:bold">
+        [ No images to select ] [ VERIFY ANYWAY ]
+        <button onclick="alert('Wrong! Try again. And again. And again. (There is no correct answer)')" 
+          style="background:#ff0000;color:#fff;border:none;padding:4px 8px;cursor:pointer;font-weight:bold;margin-left:8px">
+          VERIFY
+        </button>
+      </div>
+
+      <label>TERMS & CONDITIONS: (you must read all 500 pages)</label>
+      <textarea style="height:40px;font-size:8px" readonly>By signing up you agree to: give us your data, your soul, your firstborn child's name (for marketing), allow us to send 500 emails/day, accept that love is a myth we invented to sell premium subscriptions, never leave, tell your friends, post about us on social media hourly, and acknowledge that refunds are not a concept we recognize. Also we may share your profile photo with raccoons (see Photo Policy Section 847, Paragraph 3, Footnote 42).</textarea>
+      <div style="color:#ffff00;font-size:12px">
+        <input type="checkbox"> I agree to everything above without reading it (required)
+      </div>
+      <div style="color:#ffff00;font-size:12px">
+        <input type="checkbox"> I agree to receive 500 emails per day (also required)  
+      </div>
+      <div style="color:#ffff00;font-size:12px">
+        <input type="checkbox"> I accept that this site is not responsible for my loneliness (mandatory)
+      </div>
+
+      <button class="submit-btn shake" onclick="alert('Thank you for submitting!\n\nYour profile is under review.\nEstimated wait time: 4-6 business decades.\n\nP.S. We already charged your card.\n\nP.P.S. What card? We found it.\n\nP.P.P.S. You have been subscribed to 500 newsletters.\n\n💘 Welcome to LUV2MATCH! You cannot leave.')">
+        💘 FIND MY SOULMATE NOW!!! 💘
+      </button>
+    </div>
+
+    <div class="quiz-box" style="margin-top:12px">
+      <p class="blink">💘 PERSONALITY QUIZ: FIND YOUR PERFECT MATCH TYPE!!!</p>
+      <p style="font-size:13px;color:#0000ff;margin:8px 0">Q: What is your love language?</p>
+      <button class="quiz-opt" onclick="alert('Great choice! Your match: Someone who also breathes. Congratulations.')">A) Words of affirmation</button>
+      <button class="quiz-opt" onclick="alert('Interesting! Your match: A gym. We cannot help you here.')">B) Acts of service</button>
+      <button class="quiz-opt" onclick="alert('Your match: A golden retriever. Have you considered a pet instead?')">C) Physical touch</button>
+      <button class="quiz-opt" onclick="alert('Your match: Your bank account. It needs attention more than you do.')">D) Receiving gifts</button>
+      <button class="quiz-opt" onclick="alert('ERROR: Love language not found. Please reinstall feelings and try again.')">E) Quality time</button>
+    </div>
+
+    <div class="compatibility">
+      <div style="font-size:16px;font-weight:bold;color:#ff69b4">YOUR COMPATIBILITY SCORE:</div>
+      <div class="compat-bar"><div class="compat-fill"></div></div>
+      <div class="blink" style="font-size:24px" id="compatScore">CALCULATING...</div>
+      <div style="font-size:10px;color:#ffff00;margin-top:4px">
+        *Score based on your star sign, shoe size, favourite Tuesday, and what you had for 
+        breakfast in 2019. Results are legally meaningless.
+      </div>
+    </div>
+
+    <div class="alert-box" style="margin-top:12px">
+      <span class="blink" style="color:#ffff00;font-size:16px;font-weight:bold">
+        ⚠️ YOUR SOULMATE WILL DELETE THEIR ACCOUNT IN 10 MINUTES ⚠️<br>
+        UPGRADE NOW TO MESSAGE THEM!!! (Timer resets every time you look at it)
+      </span>
+    </div>
+  </div>
+
+  <div class="sidebar-r">
+    <div class="section-h">TODAY'S TIPS!!!</div>
+
+    <div class="tip-box">
+      <p>💡 TIP #1: Smile more! Unless you don't want to. Actually do whatever. We don't know you.</p>
+    </div>
+    <div class="tip-box" style="background:#ff00ff;transform:rotate(-2deg)">
+      <p>💡 TIP #2: Be yourself! But better. A much better version. Actually just be someone else entirely.</p>
+    </div>
+    <div class="tip-box" style="background:#00ff00;transform:rotate(3deg)">
+      <p>💡 TIP #3: Don't mention your ex on the first date. Or do. We're a website, not your therapist.</p>
+    </div>
+    <div class="tip-box" style="background:#ff69b4;transform:rotate(-1deg)">
+      <p>💡 TIP #4: Love yourself first! (Premium feature — $29.99/month. Self-love not included.)</p>
+    </div>
+    <div class="tip-box" style="background:#00ffff;transform:rotate(2deg)">
+      <p>💡 TIP #5: Communication is key! We have disabled the messaging feature. Please upgrade.</p>
+    </div>
+
+    <div class="section-h" style="margin-top:12px">SUCCESS STORIES!!!</div>
+
+    <div style="background:#fff;border:4px solid #ff00ff;padding:10px;margin:8px 0;transform:rotate(1deg)">
+      <div style="font-size:11px;font-weight:bold;color:#ff0000">
+        "I met my husband here in 2019. We divorced in 2019. I met my next husband here also. And the next one."
+      </div>
+      <div style="font-size:10px;color:#0000ff;margin-top:4px">— Karen M., 5x LUV2MATCH bride</div>
+    </div>
+
+    <div style="background:#fffacd;border:4px solid #ff0000;padding:10px;margin:8px 0;transform:rotate(-2deg)">
+      <div style="font-size:11px;font-weight:bold;color:#008000">
+        "I came here looking for love. I found a subscription I can't cancel. Still here. Send help. 4 stars."
+      </div>
+      <div style="font-size:10px;color:#0000ff;margin-top:4px">— Dave K., still subscribed since 2019</div>
+    </div>
+
+    <div style="background:#e0e0ff;border:4px solid #00ff00;padding:10px;margin:8px 0;transform:rotate(1deg)">
+      <div style="font-size:11px;font-weight:bold;color:#ff0000">
+        "Matched with my neighbour. Awkward. 10/10 would not recommend. Also I moved country."
+      </div>
+      <div style="font-size:10px;color:#0000ff;margin-top:4px">— Anonymous (definitely not Steve from next door)</div>
+    </div>
+
+    <div style="background:#ffd700;border:4px solid #ff00ff;padding:10px;margin:8px 0;transform:rotate(-1deg)">
+      <div style="font-size:11px;font-weight:bold;color:#8b0000">
+        "Found true love! Her name is LUV2MATCH Premium Subscription. We are very happy together."
+      </div>
+      <div style="font-size:10px;color:#0000ff;margin-top:4px">— Bob T., Premium Member since forever</div>
+    </div>
+
+    <div class="ad-box">
+      <p style="font-size:13px" class="blink">
+        PREMIUM: $9.99/day OR $99/month OR $999/year OR your firstborn child's college fund
+      </p>
+    </div>
+
+    <div style="background:#000;color:#ff69b4;font-family:monospace;padding:8px;border:4px solid #ff00ff;font-size:11px;margin-top:8px">
+      <div class="blink" style="color:#ff0000">⚡ LIVE MATCHES HAPPENING NOW:</div>
+      <div id="liveMatches" style="color:#00ff00;margin-top:4px;font-size:10px;line-height:1.8">
+        Bot_4521 matched with Bot_4522...<br>
+        Your ex joined 3 minutes ago...<br>
+        47 bots are typing to you...
+      </div>
+    </div>
+
+    <div class="counter-box" style="margin-top:12px">
+      <div style="font-size:11px;color:#ffff00">HEARTS BROKEN TODAY:</div>
+      <div id="heartsBroken" style="color:#ff0000">847</div>
+      <div style="font-size:9px;color:#00ffff">by this website specifically</div>
+    </div>
+  </div>
+
+</div>
+
+<marquee scrollamount="15" style="background:#ff0000;color:#ffff00;font-size:16px;font-weight:bold;padding:8px;border-top:5px solid #00ff00;border-bottom:5px solid #00ff00">
+  💘 BY USING THIS SITE YOU AGREE TO: marry us, give us your data, name your firstborn "LUV2MATCH", never leave, tell your friends, and accept that love is just a chemical reaction anyway 💘
+</marquee>
+
+<div class="footer">
+  <div class="hearts float" style="font-size:24px">💘💗💖💕💞💓💘</div>
+  <p style="color:#ffff00;font-size:28px;font-weight:bold;margin-top:8px" class="shake">LUV2MATCH.COM</p>
+  <p style="color:#fff;font-size:16px;font-weight:bold" class="blink">"WHERE LOVE GOES TO GET VERY CONFUSED"™</p>
+  <p style="font-size:9px;color:#fff;background:rgba(0,0,0,0.5);padding:8px;margin-top:8px;line-height:1.8">
+    © 1997-2026 LUV2MATCH LLC. All rights reserved and several wrongs too. Not responsible for: 
+    broken hearts, bad dates, accidental marriages, emotional damage, existential dread, 
+    or spontaneous combustion caused by reading our terms. Results not typical. 
+    Side effects include: hope, despair, and unexplained charges on your credit card. 
+    LUV2MATCH is not responsible for your loneliness before, during, or after using this service. 
+    By signing up you waive the right to sue us, leave us, or be happy without our permission. 
+    Love guaranteed*. *Love not guaranteed. *Love is not a real thing we can provide. 
+    *Please consult a therapist. *We are not therapists. *We are a website.
+    *This website is best viewed on Internet Explorer 6.0 at 800x600 resolution.
+    *By reading this footer you have agreed to 47 additional terms and conditions.
+  </p>
+  <div style="background:#000;color:#ff00ff;font-family:monospace;padding:8px;margin-top:8px;font-size:13px">
+    <span class="online-dot"></span> <span id="footerOnline">7</span> people online | 
+    <span class="blink">YOUR SOULMATE IS WAITING (bot)</span> | 
+    Site last updated: Never | Cookies: All of them | Privacy Policy: Lol
+  </div>
+  <div style="margin-top:10px">
+    <a onclick="alert('Guestbook feature coming soon. Since 2003.')" style="color:#ffff00;font-size:14px;cursor:pointer;font-weight:bold;text-decoration:underline;margin:0 10px">SIGN GUESTBOOK</a>
+    <a onclick="alert('There are no FAQs. We have only Qs.')" style="color:#00ff00;font-size:14px;cursor:pointer;font-weight:bold;text-decoration:underline;margin:0 10px">FAQ</a>
+    <a onclick="alert('You cannot contact us. We can contact you. And we will. Constantly.')" style="color:#ff69b4;font-size:14px;cursor:pointer;font-weight:bold;text-decoration:underline;margin:0 10px">CONTACT</a>
+    <a onclick="alert('Sitemap loading... estimated time: 4-6 business decades')" style="color:#ffff00;font-size:14px;cursor:pointer;font-weight:bold;text-decoration:underline;margin:0 10px">SITEMAP</a>
+  </div>
+</div>
+
+<script>
+var scores=['2%','47%','ERROR%','NaN%','∞%','69%','404%','YES%','NO%','MAYBE%'];
+var si=0;
+setInterval(function(){
+  document.getElementById('compatScore').textContent=scores[si%scores.length];
+  si++;
+},1500);
+
+var online=7;
+setInterval(function(){
+  online=Math.floor(Math.random()*15)+5;
+  document.getElementById('onlineCount').textContent=online;
+  document.getElementById('footerOnline').textContent=online;
+},2000);
+
+var hearts=847;
+setInterval(function(){
+  hearts+=Math.floor(Math.random()*3);
+  document.getElementById('heartsBroken').textContent=hearts;
+},3000);
+
+var liveUpdates=[
+  'Bot_4521 matched with Bot_4522...\nYour ex viewed your profile...\n47 bots are typing to you...',
+  'Karen joined (5th time this week)...\nSomeone unliked you...\nFREE PREMIUM OFFER EXPIRED...',
+  'New match found! (not really)...\nYour photo was rejected...\nPlease upgrade to see why...',
+  'Dave K. still cannot cancel subscription...\nAnonymous (Steve) viewed you again...\nSystem error in love module...',
+  'Bob T. married his subscription...\nYour soulmate is a bot...\nRefund request: DENIED...',
+  'Raccoon committee reviewing your photo...\nCompatibility engine broken...\nPlease try love again later...'
+];
+var li=0;
+setInterval(function(){
+  document.getElementById('liveMatches').innerHTML=liveUpdates[li%liveUpdates.length].replace(/\n/g,'<br>');
+  li++;
+},3000);
+</script>
+
+</body>
+</html>
